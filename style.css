@@ -1,0 +1,49 @@
+@font-face{font-family:'Bellefair';font-weight:400;font-display:swap;src:url(fonts/bellefair.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(fonts/jost-400.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:500;font-display:swap;src:url(fonts/jost-500.woff2) format('woff2')}
+@font-face{font-family:'Nothing You Could Do';font-weight:400;font-display:swap;src:url(fonts/nothing-you-could-do.woff2) format('woff2')}
+body{margin:0;background:#DB9C9F}
+a{color:#4A1726}a:hover{color:#7A2E3D}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+svg *{transform-box:fill-box}
+.flap{transform-origin:50% 0;transition:transform .9s .3s cubic-bezier(.6,0,.2,1),z-index 0s .75s}
+.card{transition:transform 1.2s 1s cubic-bezier(.2,.8,.2,1)}
+.seal{transition:transform .4s,opacity .4s;animation:beat 1.8s ease-in-out infinite}
+.hint{transition:opacity .4s}
+[data-open=yes] .flap{transform:rotateX(180deg);z-index:0!important}
+[data-open=yes] .card{transform:translateY(-64%) rotate(-2deg)}
+[data-open=yes] .seal{animation:none;opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(14deg)!important;pointer-events:none}
+[data-open=yes] .hint{opacity:0}
+.cloudA{animation:drift 16s ease-in-out infinite alternate}.cloudB{animation:drift 23s ease-in-out infinite alternate-reverse}
+.sea{animation:sea 5s ease-in-out infinite alternate}.flame{transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite alternate}
+.rays{transform-origin:50% 50%;animation:spin 80s linear infinite}.steam{stroke-dasharray:5 7;animation:steam 1.6s linear infinite}
+.bow{transform-origin:50% 50%;animation:bow 1.1s ease-in-out infinite alternate}.note{animation:note 4s ease-in-out infinite}
+.twinkle{animation:tw 2.6s ease-in-out infinite alternate}.smoke{animation:note 5s ease-in-out infinite}
+.lid{transform-origin:100% 100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}[data-up=yes] .lid{transform:translateY(-58px) rotate(16deg)}
+.prize{transform-origin:50% 100%;transform:scale(0);transition:transform .7s .25s cubic-bezier(.3,1.6,.5,1)}[data-up=yes] .prize{transform:scale(1)}
+.glassL,.glassR{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+[data-up=yes] .glassL{transform:translateX(13px) rotate(9deg)}[data-up=yes] .glassR{transform:translateX(-13px) rotate(-9deg)}
+.stub{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}[data-torn=yes] .stub{transform:translateY(22px) rotate(-3.5deg)}
+.curtL{transform-origin:0 0;transform:scaleX(.24)}.curtR{transform-origin:100% 0;transform:scaleX(.24)}
+.lit,.copy,.sun,.curtL,.curtR,.ink{transition:opacity 1s,transform 2.2s cubic-bezier(.5,0,.2,1),clip-path 1.8s ease}
+.copy,.ink,[data-stop] svg,[data-hero] h1{position:relative;z-index:21}
+.r2{transition-delay:.35s}.r3{transition-delay:.7s}.r4{transition-delay:1.05s}
+.star{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 4s ease}
+[data-live=yes] [data-stop]:not([data-in]) .lit,[data-live=yes] [data-stop]:not([data-in]) .copy{opacity:0}
+[data-live=yes] [data-stop]:not([data-in]) .sun{transform:translateY(90px)}
+[data-live=yes] [data-stop]:not([data-in]) .curtL,[data-live=yes] [data-stop]:not([data-in]) .curtR{transform:scaleX(1)}
+[data-live=yes] [data-stop]:not([data-in]) .star{stroke-dashoffset:1}
+[data-live=yes] [data-stop]:not([data-in]) .ink{clip-path:inset(-20% 100% -30% -5%)}.ink{clip-path:inset(-20% -8% -30% -5%)}
+[data-one]{transform-origin:50% 100%}
+@keyframes beat{0%,40%,100%{transform:translate(-50%,-50%) scale(1)}20%{transform:translate(-50%,-50%) scale(1.09)}}
+@keyframes drift{from{transform:translateX(-18px)}to{transform:translateX(26px)}}
+@keyframes sea{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.9,1.1) rotate(2deg)}100%{transform:scale(1.06,.94) rotate(-1deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes steam{to{stroke-dashoffset:-24}}
+@keyframes bow{from{transform:rotate(-13deg)}to{transform:rotate(11deg)}}
+@keyframes note{0%{transform:translateY(14px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px) rotate(10deg);opacity:0}}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[data-if]{display:contents}[data-if][hidden]{display:none}
