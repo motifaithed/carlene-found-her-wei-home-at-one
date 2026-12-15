@@ -32,7 +32,7 @@ class Invitation extends View {
   componentDidMount() {
     this.relayout = () => this.layout();
     window.addEventListener('resize', this.relayout);
-    this.onHide = () => { if (this.ac) { document.hidden ? this.ac.suspend() : this.state.sound && this.ac.resume(); } };
+    this.onHide = () => { if (this.song) { document.hidden ? this.song.pause() : this.state.sound && this.song.play().catch(() => this.setState({ sound: false })); } else if (this.ac) { document.hidden ? this.ac.suspend() : this.state.sound && this.ac.resume(); } };
     document.addEventListener('visibilitychange', this.onHide);
     this.tick = setInterval(() => this.setState({ now: Date.now() }), 20000);
     this.layout();
@@ -46,6 +46,7 @@ class Invitation extends View {
     window.removeEventListener('resize', this.relayout);
     document.removeEventListener('visibilitychange', this.onHide);
     if (this.ro) this.ro.disconnect();
+    if (this.song) this.song.pause();
     if (this.ac) this.ac.close();
     document.documentElement.style.overflow = '';
   }
@@ -163,11 +164,18 @@ class Invitation extends View {
     this.live ? setTimeout(go, 2500) : go();
   }
   play() {
+    if (this.props.musicFile) {
+      if (!this.song) { this.song = new Audio(this.props.musicFile); this.song.loop = true; }
+      this.setState({ sound: true, heard: true });
+      this.song.play().catch(() => this.setState({ sound: false }));
+      return;
+    }
     try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
       if (!this.ac) {
         const ac = this.ac = new A(), out = ac.createGain(), echo = ac.createDelay(1), fb = ac.createGain();
-        out.gain.value = 0.16; echo.delayTime.value = 0.44; fb.gain.value = 0.28;
+        out.gain.value = 0.3; echo.delayTime.value = 0.44; fb.gain.value = 0.28;
         out.connect(ac.destination); out.connect(echo); echo.connect(fb); fb.connect(echo); fb.connect(ac.destination);
         const bars = [[62, 69, 74, 78, 81, 78, 74, 69], [61, 69, 73, 76, 81, 76, 73, 69], [59, 66, 71, 74, 78, 74, 71, 66], [55, 62, 67, 71, 74, 71, 67, 62]]; let n = 0;
         const bar = () => {
@@ -197,7 +205,7 @@ class Invitation extends View {
       coverH: s.vh ? Math.max(s.vh, 560) + 'px' : '800px', heroH: s.vh ? Math.max(s.vh, 640) + 'px' : '760px',
       openIt: (e) => this.openIt(e), sprinkle: (e) => this.burst(e.clientX, e.clientY, 3, 1.4),
       hasSound: s.heard, soundLabel: s.sound ? 'Turn music off' : 'Turn music on', muteLine: s.sound ? 0 : 1,
-      toggleSound: () => { if (s.sound) { this.ac.suspend(); this.setState({ sound: false }); } else this.play(); },
+      toggleSound: () => { if (s.sound) { this.song ? this.song.pause() : this.ac.suspend(); this.setState({ sound: false }); } else this.play(); },
       marriedFor: this.span(s.now - Date.parse('2025-12-20T15:00:00+08:00')),
       peekSaturday: up('d1'), peekSunday: up('d2'),
       saturdayReveal: s.d1 === 'no' ? '' : sat ? `Tonight, a table for two at ${sat}.` : 'Nice try, mylab. You will find out at seven.',

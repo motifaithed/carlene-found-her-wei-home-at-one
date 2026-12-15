@@ -3,5 +3,6 @@
 window.SETTINGS = {
   saturdayDinner: '',
   sundayDinner: '',
-  music: true
+  music: true,
+  musicFile: 'music.mp3'
 };
