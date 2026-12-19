@@ -20,7 +20,7 @@ svg *{transform-box:fill-box}
 .rays{transform-origin:50% 50%;animation:spin 80s linear infinite}.steam{stroke-dasharray:5 7;animation:steam 1.6s linear infinite}
 .bow{transform-origin:50% 50%;animation:bow 1.1s ease-in-out infinite alternate}.note{animation:note 4s ease-in-out infinite}
 .twinkle{animation:tw 2.6s ease-in-out infinite alternate}.smoke{animation:note 5s ease-in-out infinite}
-.lid{transform-origin:100% 100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}[data-up=yes] .lid{transform:translateY(-58px) rotate(16deg)}
+.lid{transform-origin:100% 100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}[data-up=yes] .lid{transform:translate(52px,-112px) rotate(22deg)}
 .prize{transform-origin:50% 100%;transform:scale(0);transition:transform .7s .25s cubic-bezier(.3,1.6,.5,1)}[data-up=yes] .prize{transform:scale(1)}
 .glassL,.glassR{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
 [data-up=yes] .glassL{transform:translateX(13px) rotate(9deg)}[data-up=yes] .glassR{transform:translateX(-13px) rotate(-9deg)}
